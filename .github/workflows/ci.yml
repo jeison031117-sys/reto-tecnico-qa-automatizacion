@@ -1,0 +1,59 @@
+name: CI - Automatización QA
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  api-karate:
+    name: API · Karate (ServeRest)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: karate-serverest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Ejecutar suite Karate
+        run: ./mvnw -B test
+      - name: Publicar reporte Karate
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reporte-karate
+          path: karate-serverest/target/karate-reports
+
+  ui-playwright:
+    name: UI · Playwright + Cucumber (Sauce Demo)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: playwright-saucedemo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: playwright-saucedemo/package-lock.json
+      - name: Instalar dependencias
+        run: npm ci
+      - name: Instalar navegador
+        run: npx playwright install --with-deps chromium
+      - name: Ejecutar suite Playwright + Cucumber
+        run: npm test
+        env:
+          RETRY: 1
+      - name: Publicar reportes
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reporte-playwright
+          path: playwright-saucedemo/test-results/reports

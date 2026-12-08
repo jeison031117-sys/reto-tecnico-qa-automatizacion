@@ -1,0 +1,11 @@
+# Karate / Maven
+karate-serverest/target/
+# Playwright / Node
+playwright-saucedemo/node_modules/
+playwright-saucedemo/test-results/
+# IDE / SO
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

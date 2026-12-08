@@ -1,0 +1,28 @@
+{
+  "name": "playwright-saucedemo",
+  "version": "1.0.0",
+  "description": "Reto QA FrontEnd - Sauce Demo con Playwright + Cucumber (BDD) + Page Object Model",
+  "private": true,
+  "scripts": {
+    "test": "cross-env ENV=dev BROWSER=chromium cucumber-js --config=config/cucumber.js",
+    "test:headed": "cross-env ENV=dev BROWSER=chromium HEADLESS=false cucumber-js --config=config/cucumber.js",
+    "test:smoke": "cross-env ENV=dev BROWSER=chromium cucumber-js --config=config/cucumber.js --tags @smoke",
+    "test:firefox": "cross-env ENV=dev BROWSER=firefox cucumber-js --config=config/cucumber.js",
+    "test:webkit": "cross-env ENV=dev BROWSER=webkit cucumber-js --config=config/cucumber.js",
+    "posttest": "npm run report",
+    "report": "node src/helper/report.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "author": "Jeison Paul Tarrillo Colchado",
+  "license": "MIT",
+  "devDependencies": {
+    "@cucumber/cucumber": "^13.3.0",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "cross-env": "^10.1.0",
+    "dotenv": "^18.0.10",
+    "multiple-cucumber-html-reporter": "^4.7.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}

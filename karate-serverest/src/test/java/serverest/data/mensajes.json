@@ -1,0 +1,10 @@
+{
+  "registroExitoso": "Cadastro realizado com sucesso",
+  "actualizacionExitosa": "Registro alterado com sucesso",
+  "eliminacionExitosa": "Registro excluído com sucesso",
+  "ningunoEliminado": "Nenhum registro excluído",
+  "emailEnUso": "Este email já está sendo usado",
+  "usuarioNoEncontrado": "Usuário não encontrado",
+  "idInvalido": "id deve ter exatamente 16 caracteres alfanuméricos",
+  "usuarioConCarrito": "Não é permitido excluir usuário com carrinho cadastrado"
+}
